@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acompañamiento | AISMP</title>
+<meta name="description" content="Asociación civil sin fines de lucro. Desde 2019 trabajamos en prevención, promoción, atención e investigación en salud mental integral, con perspectiva de género y enfoque de derechos humanos.">
+<meta name="theme-color" content="#4a2d63">
+<link rel="icon" href="emblema-aismp.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --uva:#4a2d63; --uva-osc:#341f47; --lavanda:#7b83a6; --lavanda-claro:#eef0f7; --lila:#e3e0ef;
+    --texto:#26222e; --suave:#5a5666; --fondo:#fdfcfb; --borde:#e6e3ee; --radio:18px; --ancho:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--texto);background:var(--fondo);line-height:1.65;font-size:17px}
+  img{max-width:100%;display:block}
+  a{color:var(--uva)}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.2;color:var(--uva-osc);margin:0 0 .6em}
+  h1{font-size:clamp(2.1rem,4.8vw,3.5rem)}
+  h2{font-size:clamp(1.7rem,3.2vw,2.4rem)}
+  h3{font-size:1.35rem}
+  p{margin:0 0 1em}
+  .contenedor{max-width:var(--ancho);margin:0 auto;padding:0 24px}
+  .seccion{padding:84px 0}
+  .alt{background:var(--lavanda-claro)}
+  .etiqueta{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--uva);background:var(--lila);padding:6px 12px;border-radius:999px;margin-bottom:16px}
+  .intro{max-width:760px;color:var(--suave);font-size:1.1rem}
+  .boton{display:inline-block;background:var(--uva);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:999px;transition:background .2s;text-align:center}
+  .boton:hover{background:var(--uva-osc)}
+  .boton.claro{background:#fff;color:var(--uva);border:2px solid var(--uva)}
+  .boton.claro:hover{background:var(--uva);color:#fff}
+
+  /* Pendiente de completar (solo para la vista previa) */
+  .pendiente{background:#fff7e0;border:1px dashed #d9a400;border-radius:10px;padding:2px 8px;font-size:.9rem;color:#7a5b00}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(253,252,251,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--borde)}
+  .barra{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+  .marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-weight:600;font-size:1.4rem;color:var(--uva)}
+  .marca img{height:44px;width:44px}
+  nav ul{list-style:none;display:flex;gap:24px;margin:0;padding:0}
+  nav a{white-space:nowrap;text-decoration:none;color:var(--texto);font-weight:500;font-size:.95rem}
+  nav a:hover{color:var(--uva)}
+  .menu-movil{display:none}
+  @media (max-width:1100px){
+    nav.escritorio{display:none}
+    .menu-movil{display:block;position:relative}
+    .menu-movil summary{list-style:none;cursor:pointer;font-weight:600;color:var(--uva);border:2px solid var(--uva);border-radius:999px;padding:8px 16px}
+    .menu-movil summary::-webkit-details-marker{display:none}
+    .menu-movil ul{position:absolute;right:0;top:52px;background:#fff;border:1px solid var(--borde);border-radius:14px;box-shadow:0 12px 30px rgba(52,31,71,.15);list-style:none;margin:0;padding:12px;min-width:240px}
+    .menu-movil a{display:block;padding:10px 12px;text-decoration:none;color:var(--texto);border-radius:8px}
+  }
+
+  /* Portada */
+  .portada{padding:76px 0 64px;background:linear-gradient(165deg,#fff 0%,var(--lavanda-claro) 100%)}
+  .portada-grilla{display:grid;grid-template-columns:1.35fr .85fr;gap:56px;align-items:center}
+  .portada .bajada{font-size:1.18rem;color:var(--suave);max-width:640px}
+  .portada .logo{max-width:340px;justify-self:center}
+  @media (max-width:860px){.portada-grilla{grid-template-columns:1fr}.portada .logo{max-width:130px;grid-row:1;justify-self:start}}
+  .accesos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+  @media (max-width:860px){.accesos{grid-template-columns:1fr}}
+  .acceso{display:block;text-decoration:none;background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:24px 26px;box-shadow:0 8px 26px rgba(52,31,71,.07);transition:transform .2s,box-shadow .2s;border-top:4px solid var(--uva)}
+  .acceso:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(52,31,71,.12)}
+  .acceso strong{display:block;font-family:Fraunces,serif;font-size:1.3rem;color:var(--uva-osc);margin-bottom:4px}
+  .acceso span{color:var(--suave);font-size:.97rem}
+  .acceso .flecha{display:inline-block;margin-top:12px;font-weight:600;color:var(--uva);font-size:.95rem}
+
+  /* Impacto */
+  .impacto{background:var(--uva);color:#fff;padding:56px 0}
+  .impacto h2{color:#fff;font-size:1.4rem;text-align:center;margin-bottom:28px;font-weight:400}
+  .numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px;text-align:center}
+  @media (max-width:700px){.numeros{grid-template-columns:1fr 1fr}}
+  .numero b{display:block;font-family:Fraunces,serif;font-size:clamp(2rem,4vw,2.8rem);font-weight:600;line-height:1.1}
+  .numero span{color:#e2dcf0;font-size:.95rem}
+  .impacto .nota{text-align:center;color:#cfc6e3;font-size:.85rem;margin:28px 0 0}
+
+  /* Acompañamiento */
+  .bloque{margin-top:56px;padding-top:44px;border-top:1px solid var(--borde)}
+  .bloque:first-of-type{border-top:0;padding-top:0}
+  .numero-bloque{font-weight:600;color:var(--lavanda);letter-spacing:.08em;text-transform:uppercase;font-size:.85rem;margin-bottom:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 8px;padding:0;list-style:none}
+  .chips li{background:#fff;border:1px solid var(--borde);border-radius:999px;padding:8px 16px;font-weight:500;font-size:.95rem;color:var(--uva-osc)}
+  .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:28px}
+  .dos{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:28px}
+  @media (max-width:900px){.tres,.dos{grid-template-columns:1fr}}
+  .tarjeta{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:28px;display:flex;flex-direction:column;box-shadow:0 6px 22px rgba(52,31,71,.05)}
+  .tarjeta p{color:var(--suave)}
+  .tarjeta ul{margin:0 0 22px;padding:0;list-style:none}
+  .tarjeta li{padding:7px 0 7px 26px;position:relative;color:var(--texto);font-size:.97rem}
+  .tarjeta li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--lavanda)}
+  .tarjeta .boton{margin-top:auto;align-self:flex-start}
+  .tarjeta .tipo{font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--lavanda);margin-bottom:4px}
+  details.mas{margin:0 0 22px}
+  details.mas summary{cursor:pointer;font-weight:600;color:var(--uva)}
+  details.mas div{margin-top:12px;color:var(--suave)}
+  .derivaciones{margin-top:22px;color:var(--suave);font-size:.97rem}
+  .flyer{aspect-ratio:4/5;background:repeating-linear-gradient(45deg,var(--lavanda-claro),var(--lavanda-claro) 12px,#fff 12px,#fff 24px);border-radius:12px;display:grid;place-items:center;color:var(--lavanda);font-weight:600;margin-bottom:18px;max-height:240px}
+
+  .urgencia{margin-top:56px;background:#fff;border:2px solid var(--uva);border-radius:var(--radio);padding:26px 30px}
+  .urgencia h3{font-family:Inter,sans-serif;font-size:1.1rem;margin-bottom:8px}
+  .urgencia p{margin:0;color:var(--suave)}
+  .urgencia a{font-weight:600;white-space:nowrap}
+
+  .proximamente{padding:56px 0;text-align:center;color:var(--suave)}
+
+
+  /* Quiénes somos */
+  .somos{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:start}
+  .somos p{color:var(--suave);font-size:1.05rem}
+  .somos .destacado{font-family:Fraunces,serif;font-size:1.3rem;color:var(--uva-osc);line-height:1.45}
+  .ejes{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .ejes li{background:#fff;border:1px solid var(--borde);border-left:4px solid var(--uva);border-radius:12px;padding:16px 20px}
+  .ejes b{display:block;color:var(--uva-osc)}
+  .ejes span{color:var(--suave);font-size:.95rem}
+  @media (max-width:860px){.somos{grid-template-columns:1fr}}
+  /* Áreas */
+  .cuatro{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}
+  @media (max-width:1000px){.cuatro{grid-template-columns:1fr 1fr}}
+  @media (max-width:620px){.cuatro{grid-template-columns:1fr}}
+  .area{background:#fff;border-radius:var(--radio);padding:26px;border:1px solid var(--borde);display:flex;flex-direction:column}
+  .area .icono{width:46px;height:46px;border-radius:12px;background:var(--lila);display:grid;place-items:center;font-size:1.4rem;margin-bottom:14px}
+  .area h3{font-size:1.2rem}
+  .area ul{margin:0 0 18px;padding:0;list-style:none}
+  .area li{padding:5px 0 5px 20px;position:relative;font-size:.93rem;color:var(--suave)}
+  .area li::before{content:"";position:absolute;left:2px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--lavanda)}
+  .area a.ver{margin-top:auto;font-weight:600;text-decoration:none;font-size:.95rem}
+  /* Novedades */
+  .novedades{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+  @media (max-width:900px){.novedades{grid-template-columns:1fr}}
+  .nota{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);overflow:hidden;display:flex;flex-direction:column}
+  .nota .foto{aspect-ratio:16/10;background:repeating-linear-gradient(45deg,var(--lavanda-claro),var(--lavanda-claro) 12px,#fff 12px,#fff 24px);display:grid;place-items:center;color:var(--lavanda);font-weight:600}
+  .nota .cuerpo{padding:22px 24px;display:flex;flex-direction:column;flex:1}
+  .nota .meta{font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--lavanda);margin-bottom:6px}
+  .nota h3{font-size:1.15rem}
+  .nota p{color:var(--suave);font-size:.95rem}
+  .nota a{margin-top:auto;font-weight:600;text-decoration:none;font-size:.95rem}
+  .encabezado-fila{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+
+  .aviso-urgencia{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--borde);border-left:4px solid var(--lavanda);border-radius:12px;padding:14px 18px;margin:0 0 36px;max-width:820px}
+  .aviso-urgencia p{margin:0;font-size:.93rem;color:var(--suave)}
+  .aviso-urgencia strong{color:var(--uva-osc)}
+  .aviso-urgencia a{font-weight:600;white-space:nowrap}
+  .icono-aviso{flex:none;width:24px;height:24px;border-radius:50%;background:var(--lila);color:var(--uva);display:grid;place-items:center;font-weight:700;font-family:Georgia,serif;font-size:.9rem}
+  footer{background:var(--uva-osc);color:#e2dcf0;padding:48px 0;font-size:.95rem}
+  footer .contenedor{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+  footer a{color:#fff}
+  footer ul{list-style:none;margin:0;padding:0}
+  footer .marca{color:#fff}
+
+  /* ===== Paleta con más color ===== */
+  :root{--rosa:#c8619a;--rosa-claro:#f8e8f1;--celeste:#dfe5f5;--salvia:#e6efe6;--salvia-osc:#4f7a5a;--lila-fuerte:#cfc3e8}
+  .portada{background:radial-gradient(circle at 85% 20%,var(--lila-fuerte) 0,transparent 42%),radial-gradient(circle at 10% 90%,var(--rosa-claro) 0,transparent 40%),linear-gradient(165deg,#fbf9fe 0%,var(--celeste) 100%)}
+  .etiqueta{background:var(--rosa-claro);color:#8a2f63}
+  .alt{background:linear-gradient(180deg,var(--celeste),#eef0fa)}
+  .boton{background:linear-gradient(135deg,var(--uva),#6a3f8c)}
+  .boton:hover{background:var(--uva-osc)}
+  .acceso{border-top:5px solid var(--rosa)}
+  .accesos .acceso:last-child{border-top-color:var(--lavanda)}
+  .impacto{background:linear-gradient(135deg,var(--uva-osc) 0%,var(--uva) 55%,#6a5a96 100%)}
+  .numero b{color:#fff}
+  .numero:nth-child(3n+1) b{color:#f3c6dd}
+  .numero:nth-child(3n+3) b{color:#d6dcf5}
+  .area:nth-child(1){background:var(--rosa-claro);border-color:#f0d3e3}
+  .area:nth-child(2){background:#fff;border-color:var(--lila-fuerte)}
+  .area:nth-child(3){background:var(--celeste);border-color:#cdd5ee}
+  .area:nth-child(4){background:var(--salvia);border-color:#d3e2d3}
+  .area:nth-child(1) .icono{background:#fff}
+  .area:nth-child(2) .icono{background:var(--lila-fuerte)}
+  .area:nth-child(3) .icono{background:#fff}
+  .area:nth-child(4) .icono{background:#fff}
+  .nota .meta{color:var(--rosa)}
+  .tres .tarjeta:nth-child(1){border-top:5px solid var(--rosa)}
+  .tres .tarjeta:nth-child(2){border-top:5px solid var(--lavanda)}
+  .tres .tarjeta:nth-child(3){border-top:5px solid var(--salvia-osc)}
+  .dos .tarjeta{border-top:5px solid var(--lila-fuerte)}
+  .tematicas .tarjeta:nth-child(1){background:var(--rosa-claro)}
+  .tematicas .tarjeta:nth-child(2){background:#fff}
+  .tematicas .tarjeta:nth-child(3){background:#fff}
+  .tematicas .tarjeta:nth-child(4){background:var(--salvia)}
+  .paso::before{background:var(--rosa)}
+  .chips li,.modalidades li{background:var(--rosa-claro);border-color:#f0d3e3;color:#7a2a58}
+  .llamado{background:linear-gradient(135deg,var(--uva-osc),#6a3f8c 60%,var(--rosa))}
+  .tarjeta li::before,.area li::before{background:var(--rosa)}
+  /* Fotos en Quiénes somos */
+  .somos-fotos{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:180px 180px;gap:14px}
+  .somos-fotos .foto{border-radius:16px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--celeste),var(--celeste) 12px,#fff 12px,#fff 24px);display:grid;place-items:center;color:var(--lavanda);font-weight:600;font-size:.9rem}
+  .somos-fotos .foto:first-child{grid-row:span 2;background:repeating-linear-gradient(45deg,var(--rosa-claro),var(--rosa-claro) 12px,#fff 12px,#fff 24px)}
+  .somos-fotos .foto img{width:100%;height:100%;object-fit:cover}
+  .ejes-fila{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media (max-width:900px){.ejes-fila{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.ejes-fila{grid-template-columns:1fr}}
+  .ejes-fila li{border-radius:14px;padding:18px 20px}
+  .ejes-fila li:nth-child(1){background:var(--rosa-claro)}
+  .ejes-fila li:nth-child(2){background:var(--lila)}
+  .ejes-fila li:nth-child(3){background:var(--salvia)}
+  .ejes-fila li:nth-child(4){background:var(--celeste)}
+  .ejes-fila b{display:block;color:var(--uva-osc);margin-bottom:4px}
+  .ejes-fila span{color:var(--suave);font-size:.93rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="contenedor barra">
+    <a class="marca" href="index.html"><img src="emblema-aismp.webp" alt="">AISMP</a>
+    <nav class="escritorio" aria-label="Menú">
+      <ul>
+        <li><a href="index.html#somos">Quiénes somos</a></li>
+        <li><a href="acompanamiento.html">Acompañamiento</a></li>
+        <li><a href="instituciones.html">Equipos e instituciones</a></li>
+        <li><a href="index.html#investigacion">Investigación</a></li>
+        <li><a href="index.html#novedades">Novedades</a></li>
+        <li><a href="recursos.html">Recursos</a></li>
+      </ul>
+    </nav>
+    <details class="menu-movil">
+      <summary>Menú</summary>
+      <ul>
+        <li><a href="index.html#somos">Quiénes somos</a></li>
+        <li><a href="acompanamiento.html">Acompañamiento</a></li>
+        <li><a href="instituciones.html">Equipos e instituciones</a></li>
+        <li><a href="index.html#investigacion">Investigación</a></li>
+        <li><a href="index.html#novedades">Novedades</a></li>
+        <li><a href="recursos.html">Recursos</a></li>
+      </ul>
+    </details>
+  </div>
+</header>
+
+<main>
+  <!-- ===== ACOMPAÑAMIENTO ===== -->
+  <section class="seccion" id="acompanamiento">
+    <div class="contenedor">
+
+      <aside class="aviso-urgencia" aria-label="Urgencias">
+        <span class="icono-aviso" aria-hidden="true">i</span>
+        <p><strong>¿Es una urgencia?</strong> No somos un servicio de guardia. Comunicate con la Línea Nacional de Salud Mental, gratuita y las 24 horas, al <a href="tel:08009990091">0800-999-0091</a>. Si hay riesgo inmediato, llamá al <a href="tel:911">911</a> o acercate a la guardia más cercana.</p>
+      </aside>
+
+      <span class="etiqueta">Acompañamiento</span>
+      <h2>¿Cómo podemos acompañarte?</h2>
+      <p class="intro">Ofrecemos atención psicológica individual, grupos terapéuticos y actividades para familias, con profesionales especializadas y una mirada integral, comunitaria, de géneros y derechos humanos.</p>
+
+      <!-- 1. RED DE ATENCIÓN -->
+      <div class="bloque">
+        <p class="numero-bloque">01 · Atención psicológica individual</p>
+        <h3>Red de Atención Psicológica (RAP)</h3>
+        <p class="intro">Nuestra red reúne a profesionales especializadas de todo el país, formadas en nuestros posgrados. Acompañamos procesos terapéuticos de forma virtual, con aranceles accesibles.</p>
+        <ul class="chips">
+          <li>Sin lista de espera</li>
+          <li>Atención virtual en todo el país</li>
+          <li>Bono solidario o institucional</li>
+          <li>Procesos de 6 meses aprox.</li>
+        </ul>
+
+        <div class="tres">
+          <article class="tarjeta">
+            <p class="tipo">Equipo</p>
+            <h3>Perinatal</h3>
+            <ul>
+              <li>Búsqueda de embarazo y reproducción asistida</li>
+              <li>Embarazo, parto y puerperio</li>
+              <li>Duelos perinatales</li>
+              <li>Violencia obstétrica y partos traumáticos</li>
+              <li>Vínculo con el bebé y crianza</li>
+            </ul>
+            <a class="boton" href="#" data-formulario="perinatal">Pedir atención</a>
+          </article>
+          <article class="tarjeta">
+            <p class="tipo">Equipo</p>
+            <h3>Infanto-juvenil</h3>
+            <ul>
+              <li>Infancias y adolescencias</li>
+              <li>Desarrollo y primeros vínculos</li>
+              <li>Dificultades emocionales y de conducta</li>
+              <li>Escolaridad y vida familiar</li>
+            </ul>
+            <a class="boton" href="#" data-formulario="infanto-juvenil">Pedir atención</a>
+          </article>
+          <article class="tarjeta">
+            <p class="tipo">Equipo</p>
+            <h3>Adultos y adultas</h3>
+            <ul>
+              <li>Ansiedad, angustia y malestares emocionales</li>
+              <li>Crisis vitales y duelos</li>
+              <li>Violencias de género</li>
+              <li>Vínculos y sexualidad</li>
+            </ul>
+            <a class="boton" href="#" data-formulario="adultos">Pedir atención</a>
+          </article>
+        </div>
+        <p class="derivaciones">Cuando hace falta, articulamos interconsultas y derivaciones con puericultura, musicoterapia y orientación a familias.</p>
+      </div>
+
+      <!-- 2. GRUPOS TERAPÉUTICOS -->
+      <div class="bloque">
+        <p class="numero-bloque">02 · Grupos terapéuticos</p>
+        <h3>Grupos terapéuticos</h3>
+        <p class="intro">Espacios grupales coordinados por profesionales, para compartir experiencias y sostenernos en comunidad. <strong>Gratuitos y virtuales.</strong></p>
+        <div class="dos">
+          <article class="tarjeta">
+            <p class="tipo">Grupo</p>
+            <h3>Violencia obstétrica</h3>
+            <p>Para personas que atravesaron situaciones de violencia en el embarazo, el parto o el puerperio.</p>
+            <details class="mas"><summary>Conocé más</summary>
+              <div><span class="pendiente">Descripción completa, frecuencia, día y horario, fecha de inicio.</span></div>
+            </details>
+            <a class="boton" href="#">Inscribirme</a>
+          </article>
+          <article class="tarjeta">
+            <p class="tipo">Grupo</p>
+            <h3>Habitar la NEO</h3>
+            <p>Para familias que transitaron o transitan una internación en neonatología.</p>
+            <details class="mas"><summary>Conocé más</summary>
+              <div><span class="pendiente">Descripción completa, frecuencia, día y horario, fecha de inicio.</span></div>
+            </details>
+            <a class="boton" href="#">Inscribirme</a>
+          </article>
+        </div>
+      </div>
+
+      <!-- 3. ACTIVIDADES PARA FAMILIAS -->
+      <div class="bloque">
+        <p class="numero-bloque">03 · Actividades para familias</p>
+        <h3>Actividades para familias</h3>
+        <p class="intro">Charlas, talleres y encuentros sobre embarazo, puerperio, lactancia, crianza y primeras infancias, muchos en articulación con otras organizaciones.</p>
+        <div class="tres">
+          <article class="tarjeta">
+            <div class="flyer">Flyer de la actividad</div>
+            <p class="tipo">Ejemplo · Mayo 2027 · Virtual</p>
+            <h3>Nombre de la actividad</h3>
+            <p><span class="pendiente">Breve descripción, quién la coordina, día y horario.</span></p>
+            <a class="boton" href="#">Inscribirme</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <div class="contenedor">
+    <div>
+      <a class="marca" href="index.html"><img src="emblema-aismp.webp" alt="">AISMP</a>
+      <p style="margin:10px 0 0">Asociación Interdisciplinaria de Salud Mental Perinatal<br>Asociación civil sin fines de lucro · IGJ 1969736</p>
+    </div>
+    <ul>
+      <li>Atenciones: <a href="mailto:atenciones.aismp.ong@gmail.com">atenciones.aismp.ong@gmail.com</a></li>
+      <li>Instagram: <a href="https://www.instagram.com/aisaludmentalperinatal" target="_blank" rel="noopener">@aisaludmentalperinatal</a></li>
+      <li>Formación: <a href="https://www.aismiacademia.com.ar" target="_blank" rel="noopener">AISMI — Academia Interdisciplinaria de Salud Mental Integral</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
